@@ -7,7 +7,7 @@
     if (!g || g.isAuthenticated !== true || !g.member || !ls) return;
     if (UYELER.indexOf(+g.member.memberId) < 0) return;
     function oku(a) { try { var l = JSON.parse(ls.getItem(a) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
-    function yaz(a, l) { ls.setItem(a, JSON.stringify(l.slice(0, TAVAN))); }
+    function yaz(a, l) { var y = JSON.stringify(l.slice(0, TAVAN)); if (ls.getItem(a) !== y) ls.setItem(a, y); }
     function taze(l) { var s = Date.now() - ESKI; return l.filter(function (k) { return k && +k[0] > 0 && +k[1] > s; }); }
     /* Urun sayfasi: gezilen urun. */
     var m = window.productDetailModel;
@@ -16,12 +16,16 @@
       yaz('umz-bakilan', [[id, Date.now()]].concat(taze(oku('umz-bakilan')).filter(function (k) { return +k[0] !== id; })));
     }
     /* Sepet sayfasi: sepetteki urunler; onceki goruntude olup simdi olmayanlar "sepetinden cikardin". */
+    var bosSay = 0;
     function sepet() {
       var b = window.checkout_basket, l = null;
       if (b && Array.isArray(b.products)) l = b.products;
       /* Bos sepet: nesne bos ({}) ve sayfa "Sepetin Bos" diyor (yukleme aninda bos nesne ile karismasin). */
       else if (b && typeof b === 'object' && !Object.keys(b).length && /Sepetin Bo[s\u015f]/i.test(window.document.body.innerText)) l = [];
-      if (!l) return;
+      if (!l) { bosSay = 0; return; }
+      /* Bos sepet en az 2 ardisik okumada (4 sn) dogrulanmadan 'cikardin' sayilmaz (yukleme ani). */
+      if (!l.length && ++bosSay < 2) return;
+      if (l.length) bosSay = 0;
       var simdi = [], t = Date.now();
       l.forEach(function (p) { var i = +(p && p.productId); if (i > 0 && simdi.indexOf(i) < 0) simdi.push(i); });
       var onceki = oku('umz-sepet').map(function (k) { return +k[0]; }), silinen = taze(oku('umz-silinen'));
