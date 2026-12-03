@@ -2,11 +2,9 @@
 (function () {
   'use strict';
   try {
-    var UYELER = [14930, 9429, 9586, 1], TAVAN = 30, GUN = 86400000, ESKI = 30 * GUN;
+    var UYELER = [14930, 9429, 9586, 1], TAVAN = 60, GUN = 86400000, ESKI = 365 * GUN;
     var g = window.globalModel, ls = window.localStorage;
     var ANAHTAR = ['umz-bakilan', 'umz-sepet', 'umz-silinen', 'umz-uye'];
-    /* Cikis yapilmis (ya da giris yok): bu cihazdaki kayitlar silinir. */
-    if (g && ls && g.isAuthenticated === false) { ANAHTAR.forEach(function (a) { ls.removeItem(a); }); return; }
     if (!g || g.isAuthenticated !== true || !g.member || !ls) return;
     if (UYELER.indexOf(+g.member.memberId) < 0) return;
     /* Kayit baska uyeye aitse sifirla; sonra bu uyeye bagla. */
@@ -20,6 +18,25 @@
     if (m && +m.productId > 0) {
       var id = +m.productId;
       yaz('umz-bakilan', [[id, Date.now()]].concat(taze(oku('umz-bakilan')).filter(function (k) { return +k[0] !== id; })));
+      /* Ana "Sepete Ekle" dugmesi: sepet sayaci tiklamadan sonra artarsa urun sepete eklenmis sayilir (sepet sayfasina gidilmese de). */
+      var say = function () { var e = window.document.querySelector('.sepetUrunSayisi'); return e ? parseInt(e.textContent, 10) || 0 : -1; };
+      window.document.addEventListener('click', function (ev) {
+        try {
+          var t = ev.target && ev.target.closest ? ev.target.closest('#divSatinAl .Addtobasket') : null;
+          if (!t) return;
+          var once = say(), n = 0;
+          var zm = window.setInterval(function () {
+            n++;
+            if (once >= 0 && say() > once) {
+              window.clearInterval(zm);
+              var l = taze(oku('umz-sepet'));
+              if (!l.some(function (k) { return +k[0] === id; })) l.unshift([id, Date.now()]);
+              yaz('umz-sepet', l);
+              yaz('umz-silinen', taze(oku('umz-silinen')).filter(function (k) { return +k[0] !== id; }));
+            } else if (n >= 12) window.clearInterval(zm);
+          }, 500);
+        } catch (e) { /* sessiz */ }
+      }, true);
     }
     /* Sepet sayfasi: sepetteki urunler; onceki goruntude olup simdi olmayanlar "sepetinden cikardin". */
     var bosSay = 0;
