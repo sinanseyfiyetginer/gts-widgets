@@ -1,18 +1,41 @@
-/* Sana Ozel: gezilen urun kaydi. Yalniz tarayicinin kendi localStorage'ina yazar; ag istegi yok. */
+/* Sana Ozel: gezilen urun ve sepet kaydi. Yalniz tarayicinin kendi localStorage'ina yazar; ag istegi yok. */
 (function () {
   'use strict';
   try {
-    var UYELER = [14930, 9429, 9586, 1], ANAHTAR = 'umz-bakilan', TAVAN = 30;
-    var g = window.globalModel, m = window.productDetailModel;
-    if (!g || g.isAuthenticated !== true || !g.member || !m) return;
+    var UYELER = [14930, 9429, 9586, 1], TAVAN = 30, GUN = 86400000, ESKI = 30 * GUN;
+    var g = window.globalModel, ls = window.localStorage;
+    if (!g || g.isAuthenticated !== true || !g.member || !ls) return;
     if (UYELER.indexOf(+g.member.memberId) < 0) return;
-    var id = +m.productId;
-    if (!(id > 0)) return;
-    var l = [];
-    try { l = JSON.parse(window.localStorage.getItem(ANAHTAR) || '[]'); } catch (e) { l = []; }
-    if (!Array.isArray(l)) l = [];
-    l = l.filter(function (k) { return k && +k[0] !== id; });
-    l.unshift([id, Date.now()]);
-    window.localStorage.setItem(ANAHTAR, JSON.stringify(l.slice(0, TAVAN)));
+    function oku(a) { try { var l = JSON.parse(ls.getItem(a) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+    function yaz(a, l) { ls.setItem(a, JSON.stringify(l.slice(0, TAVAN))); }
+    function taze(l) { var s = Date.now() - ESKI; return l.filter(function (k) { return k && +k[0] > 0 && +k[1] > s; }); }
+    /* Urun sayfasi: gezilen urun. */
+    var m = window.productDetailModel;
+    if (m && +m.productId > 0) {
+      var id = +m.productId;
+      yaz('umz-bakilan', [[id, Date.now()]].concat(taze(oku('umz-bakilan')).filter(function (k) { return +k[0] !== id; })));
+    }
+    /* Sepet sayfasi: sepetteki urunler; onceki goruntude olup simdi olmayanlar "sepetinden cikardin". */
+    function sepet() {
+      var b = window.checkout_basket;
+      if (!b || !Array.isArray(b.products)) return;
+      var simdi = [], t = Date.now();
+      b.products.forEach(function (p) { var i = +(p && p.productId); if (i > 0 && simdi.indexOf(i) < 0) simdi.push(i); });
+      var onceki = oku('umz-sepet').map(function (k) { return +k[0]; }), silinen = taze(oku('umz-silinen'));
+      onceki.forEach(function (i) {
+        if (simdi.indexOf(i) < 0 && !silinen.some(function (k) { return +k[0] === i; })) silinen.unshift([i, t]);
+      });
+      silinen = silinen.filter(function (k) { return simdi.indexOf(+k[0]) < 0; });
+      var eski = taze(oku('umz-sepet')), kayit = simdi.map(function (i) {
+        var o = eski.filter(function (k) { return +k[0] === i; })[0];
+        return [i, o ? +o[1] : t];
+      });
+      yaz('umz-sepet', kayit); yaz('umz-silinen', silinen);
+    }
+    if (window.checkout_basket !== undefined || /(^|\/)(checkout|sepetim)\/?$/.test(window.location.pathname)) {
+      var n = 0;
+      sepet();
+      var zm = window.setInterval(function () { n++; try { sepet(); } catch (e) { /* sessiz */ } if (n >= 300) window.clearInterval(zm); }, 2000);
+    }
   } catch (e) { /* sessizce cik */ }
 })();
