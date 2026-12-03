@@ -4,8 +4,14 @@
   try {
     var UYELER = [14930, 9429, 9586, 1], TAVAN = 30, GUN = 86400000, ESKI = 30 * GUN;
     var g = window.globalModel, ls = window.localStorage;
+    var ANAHTAR = ['umz-bakilan', 'umz-sepet', 'umz-silinen', 'umz-uye'];
+    /* Cikis yapilmis (ya da giris yok): bu cihazdaki kayitlar silinir. */
+    if (g && ls && g.isAuthenticated === false) { ANAHTAR.forEach(function (a) { ls.removeItem(a); }); return; }
     if (!g || g.isAuthenticated !== true || !g.member || !ls) return;
     if (UYELER.indexOf(+g.member.memberId) < 0) return;
+    /* Kayit baska uyeye aitse sifirla; sonra bu uyeye bagla. */
+    if (ls.getItem('umz-uye') !== null && ls.getItem('umz-uye') !== String(+g.member.memberId)) ANAHTAR.forEach(function (a) { ls.removeItem(a); });
+    ls.setItem('umz-uye', String(+g.member.memberId));
     function oku(a) { try { var l = JSON.parse(ls.getItem(a) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
     function yaz(a, l) { var y = JSON.stringify(l.slice(0, TAVAN)); if (ls.getItem(a) !== y) ls.setItem(a, y); }
     function taze(l) { var s = Date.now() - ESKI; return l.filter(function (k) { return k && +k[0] > 0 && +k[1] > s; }); }
