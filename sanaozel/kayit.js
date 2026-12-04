@@ -2,11 +2,11 @@
 (function () {
   'use strict';
   try {
-    var UYELER = [14930, 9429, 9586, 1], TAVAN = 60, GUN = 86400000, ESKI = 365 * GUN;
+    var TAVAN = 60, GUN = 86400000, ESKI = 365 * GUN;
     var g = window.globalModel, ls = window.localStorage;
     var ANAHTAR = ['umz-bakilan', 'umz-sepet', 'umz-silinen', 'umz-uye'];
     if (!g || g.isAuthenticated !== true || !g.member || !ls) return;
-    if (UYELER.indexOf(+g.member.memberId) < 0) return;
+    if (!(+g.member.memberId > 0)) return;
     /* Kayit baska uyeye aitse sifirla; sonra bu uyeye bagla. */
     if (ls.getItem('umz-uye') !== null && ls.getItem('umz-uye') !== String(+g.member.memberId)) ANAHTAR.forEach(function (a) { ls.removeItem(a); });
     ls.setItem('umz-uye', String(+g.member.memberId));
