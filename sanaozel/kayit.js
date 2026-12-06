@@ -133,12 +133,12 @@
         if (!doc.body) return;
         if (!doc.getElementById('umz-cb-stil')) {
           var st = doc.createElement('style'); st.id = 'umz-cb-stil';
-          st.textContent = '.umz-cb{box-sizing:border-box;height:72px;overflow:hidden;margin:0;padding:10px 16px;background:#fff;border-bottom:1px solid #eaeaea;font-family:Inter,Helvetica,Arial,sans-serif;color:#070707;position:relative;z-index:0}' +
+          st.textContent = '.umz-cb{box-sizing:border-box;height:88px;overflow:hidden;margin:0;padding:12px 16px;background:#fff;border-bottom:1px solid #eaeaea;font-family:Inter,Helvetica,Arial,sans-serif;color:#070707;position:relative;z-index:0}' +
             '.umz-cb *{box-sizing:border-box}.umz-cb-i{max-width:1120px;margin:0 auto;visibility:hidden}.umz-cb-d .umz-cb-i{visibility:visible}' +
-            '.umz-cb-m{display:block;font-size:13.5px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.umz-cb-m:before,.umz-cb-n:before{content:attr(data-t)}' +
-            '.umz-cb-c{display:block;position:relative;height:6px;margin:6px 0;background:#eaeaea;border-radius:3px;overflow:hidden}.umz-cb-c i{position:absolute;left:0;top:0;bottom:0}.umz-cb-s{background:#cf0124}.umz-cb-t{background:#070707}' +
-            '.umz-cb-n{display:block;font-size:11px;line-height:16px;color:#6b6b6b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-            '@media(max-width:480px){.umz-cb{padding:10px 12px}.umz-cb-m{font-size:13px}}';
+            '.umz-cb-m{display:block;font-size:15px;line-height:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.umz-cb-m:before,.umz-cb-n:before{content:attr(data-t)}' +
+            '.umz-cb-c{display:block;position:relative;height:8px;margin:7px 0;border-radius:4px;background:#eaeaea;border-radius:3px;overflow:hidden}.umz-cb-c i{position:absolute;left:0;top:0;bottom:0}.umz-cb-s{background:#cf0124}.umz-cb-t{background:#070707}' +
+            '.umz-cb-n{display:block;font-size:12px;line-height:18px;color:#6b6b6b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+            '@media(max-width:480px){.umz-cb{padding:12px 12px}.umz-cb-m{font-size:14px}}';
           doc.head.appendChild(st);
         }
         var k = doc.createElement('div'); k.id = 'umz-cubuk'; k.className = 'umz-cb'; k.setAttribute('data-clarity-mask', 'true');
