@@ -1,5 +1,5 @@
 /* Sana Ozel: gezilen urun ve sepet kaydi. Yalniz tarayicinin kendi localStorage'ina yazar; ag istegi yok.
-   Surum 0.8.0 (7 Ara 2026; seviye ayin 1'inde, geriye 6 takvim ayina gore): sepet sayfasinda siparis ozetine gomulu, kademeli Loyalty Club seviye cubugu (salt okuma; ag istegi yok; yalniz CUBUK.UYELER). */
+   Surum 0.8.1 (7 Ara 2026; iade varsa koruma hedefi 'h' alanindan okunur; seviye ayin 1'inde, geriye 6 takvim ayina gore): sepet sayfasinda siparis ozetine gomulu, kademeli Loyalty Club seviye cubugu (salt okuma; ag istegi yok; yalniz CUBUK.UYELER). */
 (function () {
   'use strict';
   try {
@@ -110,7 +110,8 @@
       e.sort(function (p, q) { return p[1] - q[1]; });
       var si = e.map(function (p) { return p[0]; }).indexOf(k.s);
       if (si < 0 || (k.t === 0 && si === 0 && !CUBUK.SIFIRDA)) return null;
-      return { t: k.t, e: e, si: si, g: k.g };
+      var h = si > 0 && typeof k.h === 'number' && k.h > 0 && k.h < e[si][1] ? k.h : null;
+      return { t: k.t, e: e, si: si, g: k.g, h: h };
     }
     /* Saf hesap. t = gelecek guncellemeye sayilan donem toplami, si = mevcut seviyenin sirasi.
        Mevcut seviye bu donemde henuz korunmuyorsa hedef = o seviye ("korumak icin"); degilse mevcut/kazanilan seviyenin bir ustu.
@@ -119,7 +120,8 @@
     function cbHesap(k, sepet) {
       if (!k || !isFinite(sepet) || !(sepet > 0)) return null;
       /* Hedefler: donem toplaminin henuz ulasmadigi, mevcut seviye ve ustu esikler (sepet birden cok esigi gecebilir). */
-      var top = k.t + sepet, hedefler = k.e.filter(function (x, i) { return i >= k.si && x[1] > k.t; });
+      var top = k.t + sepet, hedefler = k.e.map(function (x, i) { return i === k.si && k.h != null ? [x[0], k.h] : x; })
+        .filter(function (x, i) { return i >= k.si && x[1] > k.t; });
       if (!hedefler.length) return null;
       var oran = function (v, alt, tav) { return Math.max(0, Math.min(100, (v - alt) / (tav - alt) * 100)); };
       var parca = [];
