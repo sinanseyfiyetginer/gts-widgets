@@ -1,5 +1,5 @@
 /* Sana Ozel: gezilen urun ve sepet kaydi. Yalniz tarayicinin kendi localStorage'ina yazar; ag istegi yok.
-   Surum 0.7.1 (7 Ara 2026): sepet sayfasinda siparis ozetine gomulu, kademeli Loyalty Club seviye cubugu (salt okuma; ag istegi yok; yalniz CUBUK.UYELER). */
+   Surum 0.8.0 (7 Ara 2026; seviye ayin 1'inde, geriye 6 takvim ayina gore): sepet sayfasinda siparis ozetine gomulu, kademeli Loyalty Club seviye cubugu (salt okuma; ag istegi yok; yalniz CUBUK.UYELER). */
 (function () {
   'use strict';
   try {
@@ -40,7 +40,8 @@
       }, true);
     }
     /* ===== v0.6.0 SEPET SEVIYE CUBUGU (salt okuma) =====
-       Kaynak: motorun (sanaozel.js) yazdigi kisa omurlu yerel kayit 'umz-sv' = {u: uye no, z: yazilma ani, t: son 6 ay sayilabilir toplam, e: seviye merdiveni}
+       Kaynak: motorun (sanaozel.js) yazdigi kisa omurlu yerel kayit 'umz-sv' = {u: uye no, z: yazilma ani, t: gelecek guncellemeye sayilan donem toplami,
+       e: seviye merdiveni, s: son guncellemede kazanilan seviye, g: gelecek guncelleme ani}
        + o anki sepet urun tutari (checkout_basket). Bu sayfada AG ISTEGI YOK. Kayit yok/bayat/baska uyeye ait/t bos ise cubuk HIC cikmaz.
        Sepet dugmelerine ve forma dokunmaz. Tek oge sayfaya GOMULUR (yuzmez, urunleri kapatmaz): masaustunde "Alisverisi Tamamla"
        dugmesinin hemen ustune, dugme yalniz alttaki mobil kutudaysa siparis ozeti alaninin basina. Yer bulunamazsa cubuk gosterilmez.
@@ -49,7 +50,7 @@
       HERKESE: false,
       UYELER: [14930, 9429, 9586, 1],
       SAAT: 12,
-      /* Son 6 ayda sayilabilir alisverisi olmayan uyede (toplam 0) cubuk gosterilmez. */
+      /* Bu donem alisverisi olmayan STANDART uyede (toplam 0) cubuk gosterilmez; ust seviyedeki uyeye koruma cubugu cikar. */
       SIFIRDA: false,
       YOL: /(^|\/)(checkout|sepetim)\/?$/,
       /* CANLIDA DOGRULANDI (6 Ara 2026, /checkout, uye 14930): satir alani totalPriceWithVat = KDV DAHIL satir toplami (totalPrice KDV HARIC);
@@ -96,7 +97,9 @@
       try { k = JSON.parse(ls.getItem('umz-sv') || 'null'); } catch (e) { k = null; }
       if (!k || typeof k !== 'object' || +k.u !== +g.member.memberId) return null;
       if (!(+k.z > 0) || +k.z > simdi || simdi - (+k.z) >= CUBUK.SAAT * 3600000) return null;
-      if (typeof k.t !== 'number' || !isFinite(k.t) || k.t < 0 || (k.t === 0 && !CUBUK.SIFIRDA)) return null;
+      if (typeof k.t !== 'number' || !isFinite(k.t) || k.t < 0) return null;
+      /* g yoksa eski bicim; gectiyse donem degisti. */
+      if (typeof k.g !== 'number' || !(k.g > simdi) || typeof k.s !== 'string') return null;
       if (!Array.isArray(k.e) || k.e.length < 2 || k.e.length > 8) return null;
       var e = [];
       for (var i = 0; i < k.e.length; i++) {
@@ -105,16 +108,19 @@
         e.push([x[0], x[1]]);
       }
       e.sort(function (p, q) { return p[1] - q[1]; });
-      return { t: k.t, e: e };
+      var si = e.map(function (p) { return p[0]; }).indexOf(k.s);
+      if (si < 0 || (k.t === 0 && si === 0 && !CUBUK.SIFIRDA)) return null;
+      return { t: k.t, e: e, si: si, g: k.g };
     }
-    /* Saf hesap. taban = son 6 ay toplami, sepet = sepet urun tutari. Hedef = tabanin USTUNDEKI ilk esik (taban zaten en ustteyse null).
-       Sepetle esik asiliyorsa "esigine ulasiyorsun" (asilan en ust esik); degilse kalan = yukari yuvarlanmis fark. */
+    /* Saf hesap. t = gelecek guncellemeye sayilan donem toplami, si = mevcut seviyenin sirasi.
+       Mevcut seviye bu donemde henuz korunmuyorsa hedef = o seviye ("korumak icin"); degilse mevcut/kazanilan seviyenin bir ustu.
+       Sepetle esik asiliyorsa "ulasiyorsun"; degilse kalan = yukari yuvarlanmis fark. */
+    var CB_AY = ['Ocak', '\u015eubat', 'Mart', 'Nisan', 'May\u0131s', 'Haziran', 'Temmuz', 'A\u011fustos', 'Eyl\u00fcl', 'Ekim', 'Kas\u0131m', 'Aral\u0131k'];
     function cbHesap(k, sepet) {
       if (!k || !isFinite(sepet) || !(sepet > 0)) return null;
-      var ust = k.e.filter(function (x) { return x[1] > k.t; });
-      if (!ust.length) return null;
-      var top = k.t + sepet, gecen = ust.filter(function (x) { return top >= x[1]; });
-      var seviye = k.e.filter(function (x) { return x[1] <= k.t; }).pop();
+      /* Hedefler: donem toplaminin henuz ulasmadigi, mevcut seviye ve ustu esikler (sepet birden cok esigi gecebilir). */
+      var top = k.t + sepet, hedefler = k.e.filter(function (x, i) { return i >= k.si && x[1] > k.t; });
+      if (!hedefler.length) return null;
       var oran = function (v, alt, tav) { return Math.max(0, Math.min(100, (v - alt) / (tav - alt) * 100)); };
       var parca = [];
       for (var i = 1; i < k.e.length; i++) {
@@ -122,13 +128,21 @@
         if (!(tav > alt)) continue;
         parca.push({ ad: k.e[i][0], taban: oran(k.t, alt, tav), dolu: oran(top, alt, tav), etkin: top >= alt && top < tav });
       }
-      var ortak = { seviye: seviye ? seviye[0] : '', parca: parca };
-      if (gecen.length) {
-        var h = gecen[gecen.length - 1];
-        return { ulasti: true, ad: h[0], metin: 'Bu sipari\u015fle ' + h[0] + ' e\u015fi\u011fine ula\u015f\u0131yorsun', taban: Math.min(100, k.t / h[1] * 100), dolu: 100, seviye: ortak.seviye, parca: ortak.parca };
+      var gun = new Date(k.g), tarih = gun.getDate() + ' ' + CB_AY[gun.getMonth()];
+      var gecen = hedefler.filter(function (x) { return top >= x[1]; });
+      var h = gecen.length ? gecen[gecen.length - 1] : hedefler[0];
+      var koru = k.si > 0 && h[0] === k.e[k.si][0];
+      var r = { ulasti: !!gecen.length, ad: h[0], seviye: k.e[k.si][0], parca: parca, taban: Math.min(100, k.t / h[1] * 100), dolu: Math.min(100, top / h[1] * 100) };
+      if (r.ulasti) {
+        r.dolu = 100;
+        r.metin = koru ? 'Bu sipari\u015fle ' + h[0] + ' seviyeni koruyorsun' : 'Bu sipari\u015fle ' + h[0] + ' e\u015fi\u011fine ula\u015f\u0131yorsun';
+        r.not = 'Seviye g\u00fcncelleme g\u00fcn\u00fc: ' + tarih + ' (tahmini).';
+      } else {
+        r.kalan = Math.ceil(h[1] - top);
+        r.metin = h[0] + (koru ? ' seviyeni korumak i\u00e7in ' : ' i\u00e7in ') + cbTl(r.kalan) + "'lik \u00fcr\u00fcn daha ekle";
+        r.not = 'Loyalty Club \u00b7 ' + tarih + ' g\u00fcncellemesine say\u0131l\u0131r, tahmini.';
       }
-      var hd = ust[0], kalan = Math.ceil(hd[1] - top);
-      return { ulasti: false, ad: hd[0], kalan: kalan, metin: hd[0] + ' i\u00e7in ' + cbTl(kalan) + "'lik \u00fcr\u00fcn daha ekle", taban: k.t / hd[1] * 100, dolu: Math.min(100, top / hd[1] * 100), seviye: ortak.seviye, parca: ortak.parca };
+      return r;
     }
     var cbKap = null, cbIz = '', cbBitti = false, cbOkunamadi = 0, cbVeri = null;
     function cbSil(o) { try { if (o && o.parentNode) o.parentNode.removeChild(o); } catch (e) { /* sessiz */ } }
@@ -181,7 +195,7 @@
         if (!(CUBUK.HERKESE === true || CUBUK.UYELER.indexOf(no) >= 0)) { cbBitti = true; return; }
         if (!CUBUK.YOL.test(window.location.pathname)) { cbBitti = true; return; }
         cbVeri = cbKayit(Date.now());
-        if (!cbVeri || !cbVeri.e.some(function (x) { return x[1] > cbVeri.t; })) { cbBitti = true; return; }
+        if (!cbVeri || !cbHesap(cbVeri, 1)) { cbBitti = true; return; }
         /* Betik sayfa ayristirilirken calisirsa bekle (bosluk ogesi gercekten govde sonunda olsun). */
         if (!doc.body || doc.readyState === 'loading' || !cbSepetAdimi()) return;
         if (!doc.getElementById('umz-cb-stil')) {
@@ -230,7 +244,7 @@
         if (iz !== cbIz) {
           cbIz = iz;
           cbKap.querySelector('.umz-cb-m').setAttribute('data-t', r.metin);
-          cbKap.querySelector('.umz-cb-n').setAttribute('data-t', r.ulasti ? 'Tahmini; seviyeyi Unmei ayrıca tanımlar.' : 'Loyalty Club · son 6 ay + bu sepet, tahmini.');
+          cbKap.querySelector('.umz-cb-n').setAttribute('data-t', r.not);
           cbKap.querySelector('.umz-cb-rk').setAttribute('data-t', 'Seviyen');
           cbKap.querySelector('.umz-cb-rv').setAttribute('data-t', r.seviye);
           cbKap.querySelector('.umz-cb-i').setAttribute('aria-label', r.metin);
