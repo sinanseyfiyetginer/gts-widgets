@@ -35,7 +35,7 @@
 
   /* --- ağ --- */
   function post(yol, govde) {
-    return fetch(A.api + yol, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) }).then(function (r) { return r.json(); });
+    return fetch(A.api + yol, { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify(govde) }).then(function (r) { return r.json(); });
   }
   var oid = null;
   try { oid = W.sessionStorage.getItem('mei-oid'); } catch (e) {}
@@ -99,7 +99,7 @@
   var zaman = null;
   function ara(q) {
     AR.innerHTML = ''; if (q.trim().length < 2) { AR.innerHTML = '<div class="bos">Marka, model ya da ürün adı yazın. Yazım hatası olsa da bulurum.</div>'; return; }
-    fetch(A.api + '/api/ara?q=' + encodeURIComponent(q.trim())).then(function (r) { return r.json(); }).then(function (r) {
+    fetch(A.api + '/api/ara?q=' + encodeURIComponent(q.trim()), { headers: { 'ngrok-skip-browser-warning': '1' } }).then(function (r) { return r.json(); }).then(function (r) {
       AR.innerHTML = '';
       if (r.marka_pasif && r.marka_pasif.length) ekle('a', r.marka_pasif[0] + ' markası şu an satışta değil. Benzerlerine bakabilirsiniz.', AR);
       if (!r.sonuc.length && !r.alternatif.length) { AR.innerHTML += '<div class="bos">Sonuç bulamadım. Sohbet sekmesinde Mei\'ye sorabilirsiniz.</div>'; return; }
@@ -139,5 +139,5 @@
   }
 
   /* sunucu ayakta mı? Değilse düğmeyi HİÇ gösterme */
-  fetch(A.api + '/api/saglik').then(function (r) { if (r.ok) { D.body.appendChild(host); sanaOzelBaglan(); } }).catch(function () { /* sessiz */ });
+  fetch(A.api + '/api/saglik', { headers: { 'ngrok-skip-browser-warning': '1' } }).then(function (r) { if (r.ok) { D.body.appendChild(host); sanaOzelBaglan(); } }).catch(function () { /* sessiz */ });
 })(window, document);
