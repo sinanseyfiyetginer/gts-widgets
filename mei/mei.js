@@ -49,6 +49,7 @@
     '.t{display:flex;border-bottom:1px solid #eee}.t button{flex:1;padding:9px;border:0;background:#fff;font:inherit;font-weight:600;color:#777;cursor:pointer;border-bottom:2px solid transparent}.t button.on{color:' + A.renk + ';border-color:' + A.renk + '}' +
     '.m{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px;background:#faf8f5}.s{max-width:88%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}' +
     '.a{background:#fff;border:1px solid #e7e1d8;border-bottom-left-radius:4px;align-self:flex-start}.u{background:' + A.renk + ';color:#fff;border-bottom-right-radius:4px;align-self:flex-end}.s a{color:' + A.renk + ';font-weight:600;word-break:break-all}.u a{color:#fff}' +
+    '.kk{position:absolute;right:0;bottom:70px;width:270px;background:#fff;border:1px solid #e7e1d8;border-radius:14px;box-shadow:0 10px 30px #0003;padding:14px 14px 12px}.d.ac .kk{display:none}.kk .kx{position:absolute;right:6px;top:4px;border:0;background:none;font-size:18px;color:#999;cursor:pointer}.kk div{padding-right:14px;margin-bottom:10px}.kk .kg{border:0;background:' + A.renk + ';color:#fff;border-radius:18px;padding:7px 16px;font:inherit;cursor:pointer}' +
     '.c{display:flex;gap:6px;flex-wrap:wrap}.c button{border:1px solid #d9d2c7;background:#fff;border-radius:14px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}' +
     '.k{display:flex;gap:10px;background:#fff;border:1px solid #e7e1d8;border-radius:12px;padding:8px;align-self:stretch;position:relative}.k img{width:74px;height:74px;object-fit:contain;background:#f4f1ec;border-radius:8px;flex:none}' +
     '.k .i{font-size:12.5px;line-height:1.35;min-width:0}.k b{display:block;font-size:13px;color:#222;text-decoration:none}.k a.ad{color:#222;text-decoration:none}.k s{color:#999;margin-right:5px}.k .f{color:' + A.renk + ';font-weight:700}.v{color:#2a7a3b;font-size:12px}.y{color:#a33;font-size:12px}' +
@@ -89,7 +90,7 @@
       W.ticimaxApi.cart.addToCartProducts({ CartProducts: [{ AsortiUrunKartId: 0, KampanyaId: 0, UrunKartId: +k.id, UrunId: v.vid, BagliUrunId: 0, Adet: 1, UrunNot: '', FormId: '' }], IsIntegral: false }, function (r) {
         if (!r || r.isError) { b.disabled = false; b.textContent = 'Olmadı, ürün sayfasından deneyin'; return; }
         try { if (W.cart) { W.cart.clearCache && W.cart.clearCache(); W.cart.get.model.cart = r.cart; W.cart.render && W.cart.render.all && W.cart.render.all(); } } catch (e) {}
-        b.textContent = '✓ Sepette'; b.classList.remove('sp'); yaninaGoster(k, hedef || M);
+        b.textContent = '✓ Sepette'; b.classList.remove('sp'); olay('sepete', k.id); yaninaGoster(k, hedef || M);
       });
     });
   }
@@ -101,7 +102,7 @@
     detay(k.id).then(function (v) {
       W.ticimaxApi.member.addFavoriteProduct({ GroupId: -1, ProductId: +k.id, VariantId: v ? v.vid : +k.id, Quantity: 1 }, function (r) {
         if (r && r.isError) { b.disabled = false; return girisGerek(b, r.errorCode === 'ERR_AUTH' ? 'Giriş yapın' : '♡'); }
-        b.textContent = '♥'; try { W.UpdateFavoriler && W.UpdateFavoriler(); } catch (e) {}
+        b.textContent = '♥'; olay('favori', k.id); try { W.UpdateFavoriler && W.UpdateFavoriler(); } catch (e) {}
       });
     });
   }
@@ -140,7 +141,7 @@
     b.disabled = true; b.textContent = 'Kaydediliyor…';
     W.ticimaxApi.member.saveStockAlert({ ProductId: +id }, function (r) {
       if (r && r.isError) { b.disabled = false; b.textContent = r.errorCode === 'ERR_AUTH' ? 'Önce üye girişi yapın' : 'Olmadı, ürün sayfasından deneyin'; }
-      else { b.textContent = '✓ Haber vereceğiz'; }
+      else { b.textContent = '✓ Haber vereceğiz'; olay('stok_alarmi', id); }
     });
   }
 
@@ -161,6 +162,109 @@
       });
     };
   }
+  /* --- olay sayacı (kimlik gönderilmez) --- */
+  function olay(tur, id) { try { post('/api/olay', { tur: tur, id: String(id || '') }).catch(function () {}); } catch (e) {} }
+
+  /* --- sepet --- */
+  function sepetOku() {
+    try {
+      var c = W.cart && W.cart.get && W.cart.get.model && W.cart.get.model.cart;
+      var l = (c && c.products) || [];
+      return { toplam: +(c && c.totalBasketPrice) || 0, urunler: l.slice(0, 10).map(function (p) { return { id: p.productId, ad: temiz(p.productName, 120), adet: +p.piece || 1 }; }) };
+    } catch (e) { return { toplam: 0, urunler: [] }; }
+  }
+  var sepetBakildi = false;
+  function sepetOner() {
+    if (sepetBakildi) return; var sp = sepetOku(); if (!sp.urunler.length) return;
+    sepetBakildi = true;
+    post('/api/sepet', { idler: sp.urunler.map(function (u) { return u.id; }), toplam: sp.toplam }).then(function (r) {
+      var l = (r && r.sonuc) || []; if (!l.length && !(r && r.kargo_kalan)) return;
+      var ust = M.scrollTop;
+      ekle('a', 'Sepetinde ' + sp.urunler.length + ' ürün var.' + (r.kargo_kalan ? ' Ücretsiz kargoya ' + tl(r.kargo_kalan) + ' kaldı.' : '') + (l.length ? ' Yanına şunlar iyi gider:' : ''));
+      l.forEach(function (x) { ekle('a', x.neden); kart(x, M); });
+      M.scrollTop = ust;
+    }).catch(function () { sepetBakildi = false; });
+  }
+
+  /* --- karşılama: geçmiş siparişten öneri + Elite'e kalan tutar (günde bir kez küçük kutu) --- */
+  function seviyeSatiri() {
+    try {
+      var k = JSON.parse(W.localStorage.getItem('umz-sv') || 'null');   // Sana Özel'in hesapladığı değer: iki ekranda aynı rakam
+      var gm = W.globalModel || {};
+      if (!k || !k.e || k.t == null || +k.u !== +gm.member.memberId) return '';
+      var sira = 0; k.e.forEach(function (e, i) { if (e[0] === k.s) sira = i; });
+      var sonraki = k.e[sira + 1]; if (!sonraki) return k.s + ' üyesin.';
+      return sonraki[0] + ' seviyesine ' + tl(Math.ceil(sonraki[1] - k.t)) + ' kaldı.';
+    } catch (e) { return ''; }
+  }
+  /* son siparişlerdeki ürünler: yalnız ürün no + adı sunucuya gider (sipariş no, adres, tutar gitmez) */
+  async function alinanlar() {
+    var l = [];
+    try {
+      var r = await (await fetch('/api/member/GetMyOrderDetailList', { credentials: 'same-origin' })).json();
+      var son = (r.orders || []).filter(function (s) { return s.durum !== 8 && s.durum !== 9; }).slice(0, 3);
+      for (var i = 0; i < son.length; i++) {
+        var d = await (await fetch('/api/member/GetOrderDetailV2?siparisId=' + encodeURIComponent(son[i].siparisID), { credentials: 'same-origin' })).json();
+        (d.urunler || []).forEach(function (u) { if (l.length < 8) l.push({ id: u.urunKartiID, ad: temiz(u.urunAdi, 120) }); });
+      }
+    } catch (e) { /* siparişsiz devam */ }
+    return l;
+  }
+  function karsilama() {
+    var gm = W.globalModel || {};
+    if (gm.isAuthenticated !== true || !gm.member) return;
+    var bugun = new Date().toDateString();
+    try { if (W.localStorage.getItem('mei-karsila') === bugun) return; } catch (e) {}
+    alinanlar().then(function (urunler) {
+      return (urunler.length ? post('/api/karsila', { urunler: urunler }) : Promise.resolve({ sonuc: [] })).then(function (r) {
+        var oneriler = (r && r.sonuc) || [], sv = seviyeSatiri();
+        if (!oneriler.length && !sv) return;
+        if (DK.classList.contains('ac')) return;                 // müşteri zaten konuşuyor, araya girme
+        var ad = temiz(gm.member.memberFirstName, 30);
+        var kutu = D.createElement('div'); kutu.className = 'kk';
+        kutu.innerHTML = '<button type="button" class="kx" aria-label="Kapat">×</button><div>Merhaba ' + esc(ad) + '! ' + esc(sv) + (oneriler.length ? ' Senin için ' + oneriler.length + ' öneri hazırladım.' : '') + '</div><button type="button" class="kg">Göz at</button>';
+        DK.appendChild(kutu);
+        try { W.localStorage.setItem('mei-karsila', bugun); } catch (e) {}
+        olay('karsila_goster');
+        kutu.querySelector('.kx').onclick = function () { kutu.remove(); };
+        kutu.querySelector('.kg').onclick = function () {
+          kutu.remove(); olay('karsila_ac'); sepetBakildi = true; sekme('sohbet'); DK.classList.add('ac');
+          var ilk = ekle('a', 'Merhaba ' + ad + '! ' + (sv ? sv + ' ' : '') + (oneriler.length ? 'Geçmiş alışverişine bakıp bunları seçtim:' : ''));
+          oneriler.forEach(function (x) { ekle('a', x.neden); kart(x, M); });
+          M.scrollTop = ilk.offsetTop - M.offsetTop - 8;
+        };
+      });
+    }).catch(function () {});
+  }
+
+  /* --- 45 saniyelik dolma kalem anketi --- */
+  function anketBaslat() {
+    olay('anket_basla');
+    fetch(A.api + '/api/anket_soru', { headers: { 'ngrok-skip-browser-warning': '1' } }).then(function (r) { return r.json(); }).then(function (r) {
+      var cevap = {}, i = 0;
+      ekle('a', '4 kısa soru, 45 saniye. Sonunda sana uygun kalemleri göstereceğim.');
+      (function sor() {
+        var q = r.sorular[i];
+        if (!q) {
+          post('/api/anket', { cevap: cevap }).then(function (s) {
+            if (!s.sonuc || !s.sonuc.length) { ekle('a', 'Bu bütçede stokta uygun dolma kalem bulamadım. Bütçeyi değiştirip tekrar deneyebilirsin.'); return; }
+            var bas = ekle('a', 'Cevaplarına göre önerilerim:');
+            s.sonuc.forEach(function (x) { if (x.uc_uyumlu === false && cevap.uc !== 'Bilmiyorum') ekle('a', 'Bu modelin uç kalınlığını ürün sayfasından kontrol et:'); kart(x, M); });
+            M.scrollTop = bas.offsetTop - M.offsetTop - 8;
+          });
+          return;
+        }
+        ekle('a', (i + 1) + '/4 · ' + q.s);
+        var c = D.createElement('div'); c.className = 'c';
+        q.c.forEach(function (secenek) {
+          var b = D.createElement('button'); b.type = 'button'; b.textContent = secenek;
+          b.onclick = function () { c.remove(); ekle('u', secenek); cevap[q.k] = secenek; i++; sor(); };
+          c.appendChild(b);
+        });
+        M.appendChild(c); M.scrollTop = 1e9;
+      })();
+    }).catch(function () { ekle('a', 'Anket şu an açılamadı.'); });
+  }
   function butceCip(r) {
     if ((r.kartlar || []).length || !/bütçe/i.test(r.cevap) || !/\?/.test(r.cevap)) return;
     var c = D.createElement('div'); c.className = 'c';
@@ -172,7 +276,7 @@
     ekle('u', x); var bek = ekle('a', '…');
     try {
       var ozet = await uyeOzeti();
-      var r = await post('/api/sor', { oid: oid, mesaj: x, uye_ozeti: ozet, demo_uye: A.demo && D.getElementById('u') ? D.getElementById('u').checked : false });
+      var r = await post('/api/sor', { oid: oid, mesaj: x, uye_ozeti: ozet, sepet: sepetOku().urunler.map(function (u) { return { ad: u.ad, adet: u.adet }; }), demo_uye: A.demo && D.getElementById('u') ? D.getElementById('u').checked : false });
       oid = r.oid; try { W.sessionStorage.setItem('mei-oid', oid); } catch (e) {}
       bek.remove(); ekle('a', r.cevap); (r.kartlar || []).forEach(function (k) { kart(k); }); topluEkle(r.kartlar || []); butceCip(r);
     } catch (e) { bek.remove(); ekle('a', 'Şu an bağlanamıyorum, biraz sonra tekrar dener misiniz? Acil durumda: 0530 741 80 18 (hafta içi 08:00-18:30).'); }
@@ -226,13 +330,13 @@
   $('t1').onclick = function () { sekme('sohbet'); }; $('t2').onclick = function () { sekme('ara'); }; $('t3').onclick = function () { sekme('ind'); };
   $('f').onsubmit = function (e) { e.preventDefault(); if (mod === 'sohbet') gonder(I.value); else ara(I.value); };
   I.oninput = function () { if (mod !== 'sohbet') { clearTimeout(zaman); zaman = setTimeout(function () { ara(I.value); }, 260); } };
-  $('fb').onclick = function () { DK.classList.toggle('ac'); if (DK.classList.contains('ac')) I.focus(); }; $('x').onclick = function () { DK.classList.remove('ac'); };
+  $('fb').onclick = function () { DK.classList.toggle('ac'); if (DK.classList.contains('ac')) { I.focus(); var kk = DK.querySelector('.kk'); if (kk) kk.remove(); sepetOner(); } }; $('x').onclick = function () { DK.classList.remove('ac'); };
 
   ekle('a', 'Merhaba, ben Mei! Ürün bulabilir, hediye önerebilir, siparişinizin kargo durumuna bakabilir, iade ve kampanyalar hakkında yardımcı olabilirim.');
-  var ch = D.createElement('div'); ch.className = 'c'; ['Kargom ne zaman gelir?', 'Birine hediye dolma kalem alacağım', 'İndirimde ne var?', 'İade nasıl yapılır'].forEach(function (x) { var b = D.createElement('button'); b.textContent = x; b.onclick = function () { gonder(x); }; ch.appendChild(b); }); M.appendChild(ch);
+  var ch = D.createElement('div'); ch.className = 'c'; ['Kargom ne zaman gelir?', 'Birine hediye dolma kalem alacağım', 'İndirimde ne var?', 'İade nasıl yapılır'].forEach(function (x) { var b = D.createElement('button'); b.textContent = x; b.onclick = function () { gonder(x); }; ch.appendChild(b); }); var an = D.createElement('button'); an.textContent = '45 sn kalem anketi'; an.onclick = anketBaslat; ch.appendChild(an); M.appendChild(ch);
 
   /* Sana Özel ekranına 'Mei'ye sor' bağlantısı: Sana Özel'in kendi koduna dokunmadan, kapsayıcısının ÜSTÜNE eklenir */
-  W.MeiAc = function () { DK.classList.add('ac'); I.focus(); };
+  W.MeiAc = function () { DK.classList.add('ac'); I.focus(); sepetOner(); };
   function sanaOzelBaglan() {
     var SEC = ['#umz-sanaozel', '#umz-deneme', '#sana-ozel', '#umz-seri'];
     function ekleLink() {
@@ -253,5 +357,5 @@
   }
 
   /* sunucu ayakta mı? Değilse düğmeyi HİÇ gösterme */
-  fetch(A.api + '/api/saglik', { headers: { 'ngrok-skip-browser-warning': '1' } }).then(function (r) { if (r.ok) { D.body.appendChild(host); sanaOzelBaglan(); } }).catch(function () { /* sessiz */ });
+  fetch(A.api + '/api/saglik', { headers: { 'ngrok-skip-browser-warning': '1' } }).then(function (r) { if (r.ok) { D.body.appendChild(host); sanaOzelBaglan(); setTimeout(karsilama, 4000); } }).catch(function () { /* sessiz */ });
 })(window, document);
