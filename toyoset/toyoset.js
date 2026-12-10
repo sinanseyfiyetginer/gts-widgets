@@ -3,7 +3,7 @@
   'use strict';
   var W = window, D = document;
   if (W.__TOYOSET) return; W.__TOYOSET = true;
-  var UYELER = [14930, 9429, 9586, 1];
+  var UYELER = [14930, 9429, 9586];
   var KADEME = { 2: 5, 3: 7, 4: 10, 5: 12, 6: 15 }; // geçici oranlar, Kader Hanım belirleyecek
   var g = W.globalModel || {};
   if (!(g.isAuthenticated === true && g.member && UYELER.indexOf(+g.member.memberId) >= 0)) return;
@@ -118,7 +118,7 @@
     ic.appendChild(el('div', 'alt', 'Toyo Steel'));
     ic.appendChild(el('h2', null, 'Kendi Toyo Steel setinizi oluşturun'));
     ic.appendChild(el('p', 'alt', 'En fazla 6 kutu seçin; set büyüdükçe indirim artar.'));
-    ic.appendChild(el('div', 'not', 'DENEME EKRANI: yalnız Sinan, Esad ve Kader Hanım görür. İndirim oranları (2 üründe %5, 3’te %7, 4’te %10, 5’te %12, 6’da %15) geçicidir; oran güncellenecek, Kader Hanım belirleyecek. Sepete henüz indirim uygulanmaz.'));
+    ic.appendChild(el('div', 'not', 'DENEME EKRANI: yalnız Sinan ve Esad görür. İndirim oranları (2 üründe %5, 3’te %7, 4’te %10, 5’te %12, 6’da %15) geçicidir; oran güncellenecek, Kader Hanım belirleyecek. Sepete henüz indirim uygulanmaz.'));
     liste = el('div', 'grid'); ic.appendChild(liste); kok.appendChild(ic);
     bar = el('div', 'bar'); kok.appendChild(bar); D.body.appendChild(kok); barCiz();
     var yer = D.getElementById('umz-sanaozel');
