@@ -81,7 +81,7 @@
     });
   }
   function girisGerek(b, y) { b.textContent = y || 'Önce üye girişi yapın'; setTimeout(function () { b.disabled = false; }, 2500); }
-  function sepeteEkle(k, b) {
+  function sepeteEkle(k, b, hedef) {
     if (!(W.ticimaxApi && W.ticimaxApi.cart && W.ticimaxApi.cart.addToCartProducts)) { W.open(k.url, '_blank'); return; }
     b.disabled = true; b.textContent = 'Ekleniyor…';
     detay(k.id).then(function (v) {
@@ -89,7 +89,7 @@
       W.ticimaxApi.cart.addToCartProducts({ CartProducts: [{ AsortiUrunKartId: 0, KampanyaId: 0, UrunKartId: +k.id, UrunId: v.vid, BagliUrunId: 0, Adet: 1, UrunNot: '', FormId: '' }], IsIntegral: false }, function (r) {
         if (!r || r.isError) { b.disabled = false; b.textContent = 'Olmadı, ürün sayfasından deneyin'; return; }
         try { if (W.cart) { W.cart.clearCache && W.cart.clearCache(); W.cart.get.model.cart = r.cart; W.cart.render && W.cart.render.all && W.cart.render.all(); } } catch (e) {}
-        b.textContent = '✓ Sepette'; b.classList.remove('sp');
+        b.textContent = '✓ Sepette'; b.classList.remove('sp'); yaninaGoster(k, hedef || M);
       });
     });
   }
@@ -104,6 +104,13 @@
         b.textContent = '♥'; try { W.UpdateFavoriler && W.UpdateFavoriler(); } catch (e) {}
       });
     });
+  }
+  function yaninaGoster(k, hedef) {
+    fetch(A.api + '/api/yanina?id=' + encodeURIComponent(k.id), { headers: { 'ngrok-skip-browser-warning': '1' } }).then(function (r) { return r.json(); }).then(function (r) {
+      var l = (r.sonuc || []).slice(0, 2); if (!l.length) return;
+      ekle('a', 'Yanına önerilir 👇'.replace(' 👇', ''), hedef);
+      l.forEach(function (x) { ekle('a', x.neden, hedef); kart(x, hedef); });
+    }).catch(function () {});
   }
   function benzerGoster(k, hedef, kutu) {
     var b = kutu.querySelector('.bn'); b.disabled = true; b.textContent = 'Aranıyor…';
@@ -120,7 +127,7 @@
       (k.stoklu ? '<span class="v">Stokta</span>' : '<span class="y">Şu an stokta yok</span>') + '<div class="bt"></div></div>';
     var bt = d.querySelector('.bt');
     function dugme(cls, txt, fn, ad) { var b = D.createElement('button'); b.className = cls; b.textContent = txt; if (ad) b.setAttribute('aria-label', ad); b.onclick = function () { fn(b); }; bt.appendChild(b); return b; }
-    if (k.stoklu) dugme('sp', 'Sepete ekle', function (b) { sepeteEkle(k, b); });
+    if (k.stoklu) dugme('sp', 'Sepete ekle', function (b) { sepeteEkle(k, b, hedef || M); });
     else dugme('', 'Stoğa girince haber ver', function (b) { haberVer(k.id, b); });
     dugme('fv', '♡', function (b) { favoriEkle(k, b); }, 'Favorilere ekle');
     dugme('bn', 'Benzer', function (b) { benzerGoster(k, hedef || M, d); });
