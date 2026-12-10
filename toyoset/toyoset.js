@@ -23,7 +23,7 @@
     + '#ts .ekle{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:#111;color:#fff;border:0;font-size:22px;cursor:pointer}'
     + '#ts .ad{font-size:13px;margin:8px 0 2px;line-height:1.35}#ts .fy{font-weight:700;font-size:14px}'
     + '#ts .bar{position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;padding:12px 16px 14px}'
-    + '#ts .bic{max-width:720px;margin:0 auto}#ts .slotlar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}'
+    + '#ts .bic{max-width:480px;margin:0 auto}#ts .slotlar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}'
     + '#ts .slot{position:relative;aspect-ratio:1;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb;max-height:92px;width:100%}'
     + '#ts .slot img{width:100%;height:100%;object-fit:contain;background:#fff}'
     + '#ts .slot button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:#000;color:#fff;cursor:pointer;line-height:1}'
