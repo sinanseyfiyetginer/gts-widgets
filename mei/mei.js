@@ -42,7 +42,7 @@
 
   /* --- arayüz --- */
   var host = D.createElement('div'); host.id = 'mei-kok'; var kok = host.attachShadow({ mode: 'open' });
-  var css = '*{box-sizing:border-box}:host{all:initial}.d{position:fixed;right:18px;bottom:' + (A.demo ? 18 : A.alt) + 'px;z-index:2147483000;font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#222}' +
+  var css = '*{box-sizing:border-box}:host{all:initial}.d{position:fixed;right:18px;bottom:' + (A.demo ? 18 : A.alt) + 'px;z-index:2147483000;font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#222}.d.ac{z-index:2147483647}' +
     '.fab{width:58px;height:58px;border-radius:50%;border:0;background:' + A.renk + ';color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px #0004;display:flex;align-items:center;justify-content:center}' +
     '.p{display:none;position:absolute;right:0;bottom:70px;width:384px;height:min(600px,calc(100vh - ' + ((A.demo ? 18 : A.alt) + 96) + 'px));background:#fff;border-radius:16px;box-shadow:0 12px 40px #0004;overflow:hidden;flex-direction:column}' +
     '.d.ac .p{display:flex}.b{background:#1f1a17;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}.b b{font-size:15px}.b small{display:block;opacity:.7;font-size:11px}.b button{margin-left:auto;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}' +
@@ -125,7 +125,7 @@
     var d = D.createElement('div'); d.className = 'k';
     var fiyat = k.ind ? '<s>' + tl(k.fiyat) + '</s><span class="f">' + tl(k.ind) + '</span>' : '<span class="f">' + tl(k.fiyat) + '</span>';
     d.innerHTML = '<a href="' + esc(k.url) + '" target="_blank" rel="noopener"><img src="' + esc(k.img || '') + '" alt="" loading="lazy"></a><div class="i"><a class="ad" href="' + esc(k.url) + '" target="_blank" rel="noopener"><b>' + esc(k.ad) + '</b></a>' + fiyat + '<br>' +
-      (k.stoklu ? '<span class="v">Stokta</span>' : '<span class="y">Şu an stokta yok</span>') + '<div class="bt"></div></div>';
+      (k.stoklu ? '' : '<span class="y">Şu an stokta yok</span>') + '<div class="bt"></div></div>';
     var bt = d.querySelector('.bt');
     function dugme(cls, txt, fn, ad) { var b = D.createElement('button'); b.className = cls; b.textContent = txt; if (ad) b.setAttribute('aria-label', ad); b.onclick = function () { fn(b); }; bt.appendChild(b); return b; }
     if (k.stoklu) dugme('sp', 'Sepete ekle', function (b) { sepeteEkle(k, b, hedef || M); });
@@ -210,6 +210,7 @@
     } catch (e) { /* siparişsiz devam */ }
     return l;
   }
+  function oneAl() { D.body.appendChild(host); var m = $('m'); m.scrollTop = 1e9; }
   function karsilama() {
     var gm = W.globalModel || {};
     if (gm.isAuthenticated !== true || !gm.member) return;
@@ -228,7 +229,7 @@
         olay('karsila_goster');
         kutu.querySelector('.kx').onclick = function () { kutu.remove(); };
         kutu.querySelector('.kg').onclick = function () {
-          kutu.remove(); olay('karsila_ac'); sepetBakildi = true; sekme('sohbet'); DK.classList.add('ac');
+          kutu.remove(); olay('karsila_ac'); sepetBakildi = true; sekme('sohbet'); DK.classList.add('ac'); oneAl();
           var ilk = ekle('a', 'Merhaba ' + ad + '! ' + (sv ? sv + ' ' : '') + (oneriler.length ? 'Geçmiş alışverişine bakıp bunları seçtim:' : ''));
           oneriler.forEach(function (x) { ekle('a', x.neden); kart(x, M); });
           M.scrollTop = ilk.offsetTop - M.offsetTop - 8;
@@ -330,13 +331,13 @@
   $('t1').onclick = function () { sekme('sohbet'); }; $('t2').onclick = function () { sekme('ara'); }; $('t3').onclick = function () { sekme('ind'); };
   $('f').onsubmit = function (e) { e.preventDefault(); if (mod === 'sohbet') gonder(I.value); else ara(I.value); };
   I.oninput = function () { if (mod !== 'sohbet') { clearTimeout(zaman); zaman = setTimeout(function () { ara(I.value); }, 260); } };
-  $('fb').onclick = function () { DK.classList.toggle('ac'); if (DK.classList.contains('ac')) { I.focus(); var kk = DK.querySelector('.kk'); if (kk) kk.remove(); sepetOner(); } }; $('x').onclick = function () { DK.classList.remove('ac'); };
+  $('fb').onclick = function () { DK.classList.toggle('ac'); if (DK.classList.contains('ac')) { oneAl(); I.focus(); var kk = DK.querySelector('.kk'); if (kk) kk.remove(); sepetOner(); } }; $('x').onclick = function () { DK.classList.remove('ac'); };
 
   ekle('a', 'Merhaba, ben Mei! Ürün bulabilir, hediye önerebilir, siparişinizin kargo durumuna bakabilir, iade ve kampanyalar hakkında yardımcı olabilirim.');
   var ch = D.createElement('div'); ch.className = 'c'; ['Kargom ne zaman gelir?', 'Birine hediye dolma kalem alacağım', 'İndirimde ne var?', 'İade nasıl yapılır'].forEach(function (x) { var b = D.createElement('button'); b.textContent = x; b.onclick = function () { gonder(x); }; ch.appendChild(b); }); var an = D.createElement('button'); an.textContent = '45 sn kalem anketi'; an.onclick = anketBaslat; ch.appendChild(an); M.appendChild(ch);
 
   /* Sana Özel ekranına 'Mei'ye sor' bağlantısı: Sana Özel'in kendi koduna dokunmadan, kapsayıcısının ÜSTÜNE eklenir */
-  W.MeiAc = function () { DK.classList.add('ac'); I.focus(); sepetOner(); };
+  W.MeiAc = function () { DK.classList.add('ac'); oneAl(); I.focus(); sepetOner(); };
   function sanaOzelBaglan() {
     var SEC = ['#umz-sanaozel', '#umz-deneme', '#sana-ozel', '#umz-seri'];
     function ekleLink() {
@@ -357,5 +358,5 @@
   }
 
   /* sunucu ayakta mı? Değilse düğmeyi HİÇ gösterme */
-  fetch(A.api + '/api/saglik', { headers: { 'ngrok-skip-browser-warning': '1' } }).then(function (r) { if (r.ok) { D.body.appendChild(host); sanaOzelBaglan(); setTimeout(karsilama, 4000); } }).catch(function () { /* sessiz */ });
+  fetch(A.api + '/api/saglik', { headers: { 'ngrok-skip-browser-warning': '1' } }).then(function (r) { if (r.ok) { D.body.appendChild(host); sanaOzelBaglan(); (function bekle(n) { setTimeout(function () { if (n < 8 && !seviyeSatiri()) bekle(n + 1); else karsilama(); }, n ? 1500 : 3000); })(0); } }).catch(function () { /* sessiz */ });
 })(window, document);
