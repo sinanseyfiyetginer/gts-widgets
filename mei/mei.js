@@ -192,11 +192,12 @@
       var eski = AR.querySelector('.dh'); if (eski) eski.remove();
       if (!atla) {
         if (r.marka_pasif && r.marka_pasif.length) ekle('a', r.marka_pasif[0] + ' markası şu an satışta değil. Benzerlerine bakabilirsiniz.', AR);
-        if (!r.sonuc.length && !r.alternatif.length) { AR.innerHTML += '<div class="bos">Sonuç bulamadım. Filtreleri gevşetin ya da Sohbet sekmesinde Mei\'ye sorun.</div>'; return; }
+        if (!atla && r.tukenen && r.tukenen.length) { ekle('a', 'Aradığınız model şu an stokta yok. Stoğa girince haber verebiliriz:', AR); kart(Object.assign({ stoklu: false, ind: null }, r.tukenen[0], { stoklu: false }), AR); }
+        if (!r.sonuc.length && !r.alternatif.length && !(r.tukenen && r.tukenen.length)) { AR.innerHTML += '<div class="bos">Sonuç bulamadım. Filtreleri gevşetin ya da Sohbet sekmesinde Mei\'ye sorun.</div>'; return; }
         var sy = D.createElement('div'); sy.className = 'sc'; sy.textContent = r.toplam + ' ürün'; AR.appendChild(sy);
       }
       r.sonuc.forEach(function (k) { kart(k, AR); });
-      if (!atla && r.alternatif.length) { ekle('a', 'Stoktaki benzerleri:', AR); r.alternatif.forEach(function (k) { kart(Object.assign({ stoklu: true, ind: null }, k), AR); }); }
+      if (!atla && r.alternatif.length) { ekle('a', 'Aynı fiyat bandında stoktaki seçenekler:', AR); r.alternatif.forEach(function (k) { kart(Object.assign({ stoklu: true, ind: null }, k), AR); }); }
       if (r.sonuc.length >= 8 && r.toplam > atla + 8) { var dh = D.createElement('button'); dh.className = 'dh'; dh.textContent = 'Daha fazla ürün göster'; dh.onclick = function () { ara(q, atla + 8); }; AR.appendChild(dh); }
       if (!atla) AR.scrollTop = 0;
     }).catch(function () { AR.innerHTML = '<div class="bos">Şu an arama yapılamıyor.</div>'; });
