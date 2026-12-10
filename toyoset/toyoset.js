@@ -31,7 +31,7 @@
     + '#ts .satir.top{color:#fff;font-size:18px;font-weight:700}'
     + '#ts .sepet{width:100%;margin-top:8px;padding:13px;background:#fff;color:#111;border:0;font-weight:600;cursor:pointer}'
     + '#ts .sepet:disabled{opacity:.45;cursor:default}'
-    + '@media(max-width:760px){#ts .grid{grid-template-columns:repeat(2,1fr)}#ts h2{font-size:22px}#ts .slotlar{gap:5px}}';
+    + '@media(max-width:760px){#ts .grid{grid-template-columns:repeat(2,1fr)}#ts h2{font-size:22px}#ts .slotlar{gap:5px}#ts .satir.top{padding-right:118px;font-size:16px}}';
 
   function hesap() {
     var ara = SECIM.reduce(function (t, k) { return t + k.fiyat; }, 0), oran = KADEME[SECIM.length] || 0;
