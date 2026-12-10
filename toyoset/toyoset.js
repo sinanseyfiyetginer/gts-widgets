@@ -13,7 +13,7 @@
   function tl(n) { return '₺' + n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   var css = '#ts-ac{display:block;margin:16px auto;padding:14px 22px;background:#111;color:#fff;border:0;font-size:15px;cursor:pointer}'
-    + '#ts{position:fixed;inset:0;z-index:2147483646;background:#fafafa;color:#111;overflow-y:auto;display:none;font-family:Inter,Arial,sans-serif}'
+    + '#ts{position:fixed;inset:0;z-index:2147483647;background:#fafafa;color:#111;overflow-y:auto;display:none;font-family:Inter,Arial,sans-serif}'
     + '#ts *{box-sizing:border-box}#ts .ic{max-width:1100px;margin:0 auto;padding:20px 16px 330px}'
     + '#ts h2{font-size:28px;margin:6px 0}#ts .alt{color:#666;margin:0 0 12px}'
     + '#ts .not{background:#fff6d6;border:1px solid #ecd480;padding:10px 12px;font-size:13px;margin-bottom:18px}'
@@ -107,7 +107,7 @@
     }).catch(function () { yuklendi = false; liste.textContent = 'Ürünler okunamadı, tekrar açın.'; });
   }
 
-  function ac() { kok.style.display = 'block'; D.documentElement.style.overflow = 'hidden'; yukle(); }
+  function ac() { D.body.appendChild(kok); kok.style.display = 'block'; D.documentElement.style.overflow = 'hidden'; yukle(); }
   function kapat() { kok.style.display = 'none'; D.documentElement.style.overflow = ''; if (location.hash === '#toyo-set') history.replaceState(null, '', location.pathname); }
 
   function kur() {
