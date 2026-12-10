@@ -60,7 +60,7 @@
     '.n{font-size:10.5px;color:#999;text-align:center;padding:0 8px 6px;background:#fff}.bos{color:#888;text-align:center;padding:18px 8px}@media(max-width:520px){.d{right:10px;bottom:' + (A.demo ? 10 : 80) + 'px}.p{position:fixed;inset:0;width:auto;height:auto;border-radius:0}}';
   kok.innerHTML = '<style>' + css + '</style><div class="d"><div class="p"><div class="b"><div><b>Mei</b><small>Unmei Kişiye Özel Asistan</small></div><button aria-label="Kapat" id="x">×</button></div>' +
     '<div class="t"><button class="on" id="t1">Sohbet</button><button id="t2">Ürün ara</button><button id="t3">İndirimli</button></div>' +
-    '<div class="fl" id="fl"><button class="ch on" id="fs">Stokta</button><button class="ch" id="fi">İndirimli</button><select id="fm" aria-label="Marka"><option value="">Marka</option></select><select id="fo" aria-label="Sırala"><option value="">Önerilen</option><option value="fiyat_artan">Fiyat: artan</option><option value="fiyat_azalan">Fiyat: azalan</option><option value="indirim">En çok indirimli</option></select></div>' +
+    '<div class="fl" id="fl"><button class="ch" id="fi">İndirimli</button><select id="fm" aria-label="Marka"><option value="">Marka</option></select><select id="fo" aria-label="Sırala"><option value="">Önerilen</option><option value="fiyat_artan">Fiyat: artan</option><option value="fiyat_azalan">Fiyat: azalan</option><option value="indirim">En çok indirimli</option></select></div>' +
     '<div class="m" id="m"></div><div class="m" id="ar" style="display:none"></div>' +
     '<form id="f"><input id="i" placeholder="Bir şey sorun…" autocomplete="off" maxlength="300"><button>Gönder</button></form><div class="n">Mei bir yapay zekâ asistanıdır; hata yapabilir. Önemli konularda müşteri hizmetlerine danışın.</div></div>' +
     '<button class="fab" id="fb" aria-label="Mei ile konuş">Mei</button></div>';
@@ -213,7 +213,6 @@
   fetch(A.api + '/api/filtre', { headers: { 'ngrok-skip-browser-warning': '1' } }).then(function (r) { return r.json(); }).then(function (f) {
     f.markalar.filter(function (x) { return x[1] >= 3; }).sort(function (a, b) { return a[0].localeCompare(b[0], 'tr'); }).forEach(function (x) { var o = D.createElement('option'); o.value = x[0]; o.textContent = x[0] + ' (' + x[1] + ')'; FM.appendChild(o); });
   }).catch(function () {});
-  $('fs').onclick = function () { S.stoklu = !S.stoklu; $('fs').classList.toggle('on', S.stoklu); ara(I.value); };
   $('fi').onclick = function () { S.ind = !S.ind; $('fi').classList.toggle('on', S.ind); ara(I.value); };
   FM.onchange = function () { S.marka = FM.value; ara(I.value); };
   $('fo').onchange = function () { S.sirala = $('fo').value; ara(I.value); };
