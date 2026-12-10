@@ -49,7 +49,7 @@
     '.t{display:flex;border-bottom:1px solid #eee}.t button{flex:1;padding:9px;border:0;background:#fff;font:inherit;font-weight:600;color:#777;cursor:pointer;border-bottom:2px solid transparent}.t button.on{color:' + A.renk + ';border-color:' + A.renk + '}' +
     '.m{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px;background:#faf8f5}.s{max-width:88%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}' +
     '.a{background:#fff;border:1px solid #e7e1d8;border-bottom-left-radius:4px;align-self:flex-start}.u{background:' + A.renk + ';color:#fff;border-bottom-right-radius:4px;align-self:flex-end}.s a{color:' + A.renk + ';font-weight:600;word-break:break-all}.u a{color:#fff}' +
-    '.kk{position:absolute;right:0;bottom:70px;width:270px;background:#fff;border:1px solid #e7e1d8;border-radius:14px;box-shadow:0 10px 30px #0003;padding:14px 14px 12px}.d.ac .kk{display:none}.kk .kx{position:absolute;right:6px;top:4px;border:0;background:none;font-size:18px;color:#999;cursor:pointer}.kk div{padding-right:14px;margin-bottom:10px}.kk .kg{border:0;background:' + A.renk + ';color:#fff;border-radius:18px;padding:7px 16px;font:inherit;cursor:pointer}' +
+    '.kk{position:absolute;right:0;bottom:70px;width:270px;background:#fff;border:1px solid #e7e1d8;border-radius:14px;box-shadow:0 10px 30px #0003;padding:14px 14px 12px}.d.ac .kk{display:none}.kk .ka{border:1px solid ' + A.renk + ';background:#fff;color:' + A.renk + ';border-radius:18px;padding:6px 12px;font:inherit;cursor:pointer}.al{padding:6px 10px 0;background:#fff;border-top:1px solid #eee}.al button{width:100%;border:1px dashed ' + A.renk + ';background:#fbf6f6;color:' + A.renk + ';border-radius:12px;padding:6px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.kk .kx{position:absolute;right:6px;top:4px;border:0;background:none;font-size:18px;color:#999;cursor:pointer}.kk div{padding-right:14px;margin-bottom:10px}.kk .kg{border:0;background:' + A.renk + ';color:#fff;border-radius:18px;padding:7px 16px;font:inherit;cursor:pointer}' +
     '.c{display:flex;gap:6px;flex-wrap:wrap}.c button{border:1px solid #d9d2c7;background:#fff;border-radius:14px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}' +
     '.k{display:flex;gap:10px;background:#fff;border:1px solid #e7e1d8;border-radius:12px;padding:8px;align-self:stretch;position:relative}.k img{width:74px;height:74px;object-fit:contain;background:#f4f1ec;border-radius:8px;flex:none}' +
     '.k .i{font-size:12.5px;line-height:1.35;min-width:0}.k b{display:block;font-size:13px;color:#222;text-decoration:none}.k a.ad{color:#222;text-decoration:none}.k s{color:#999;margin-right:5px}.k .f{color:' + A.renk + ';font-weight:700}.v{color:#2a7a3b;font-size:12px}.y{color:#a33;font-size:12px}' +
@@ -58,12 +58,12 @@
     '.bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;align-items:center}.bt button{border:1px solid #d9d2c7;background:#fff;color:#333;border-radius:12px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer}.bt button.sp{background:' + A.renk + ';color:#fff;border-color:' + A.renk + ';font-weight:600}.bt button.fv{padding:3px 8px;color:' + A.renk + ';font-size:14px;line-height:1}.bt button[disabled]{opacity:.65;cursor:default}' +
     '.fl{display:none;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #eee;background:#fff;align-items:center}.fl.on{display:flex}.fl button.ch{border:1px solid #d9d2c7;background:#fff;border-radius:14px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}.fl button.ch.on{background:' + A.renk + ';color:#fff;border-color:' + A.renk + '}.fl select{border:1px solid #d9d2c7;border-radius:14px;padding:4px 8px;font:inherit;font-size:12.5px;background:#fff;max-width:46%}' +
     '.pl{width:100%;font-size:11.5px;color:#888;margin:2px 0}.dh{align-self:stretch;border:1px dashed #cfc7ba;background:#fff;border-radius:12px;padding:8px;text-align:center;color:' + A.renk + ';font:inherit;font-weight:600;cursor:pointer}.sc{font-size:12px;color:#888;align-self:flex-start;padding:0 4px}' +
-    '.n{font-size:10.5px;color:#999;text-align:center;padding:0 8px 6px;background:#fff}.bos{color:#888;text-align:center;padding:18px 8px}@media(max-width:520px){.d{right:10px;bottom:' + (A.demo ? 10 : 80) + 'px}.p{position:fixed;inset:0;width:auto;height:auto;border-radius:0}}';
+    '.n{font-size:10.5px;color:#999;text-align:center;padding:0 8px 6px;background:#fff}.bos{color:#888;text-align:center;padding:18px 8px}@media(max-width:520px){.d{right:10px;bottom:' + (A.demo ? 10 : 80) + 'px}.p{position:fixed;inset:0;width:auto;height:auto;border-radius:0}input,.fl select{font-size:16px}input{min-width:0}}';
   kok.innerHTML = '<style>' + css + '</style><div class="d"><div class="p"><div class="b"><div><b>Mei</b><small>Unmei Kişiye Özel Asistan</small></div><button aria-label="Kapat" id="x">×</button></div>' +
     '<div class="t"><button class="on" id="t1">Sohbet</button><button id="t2">Ürün ara</button><button id="t3">İndirimli</button></div>' +
     '<div class="fl" id="fl"><button class="ch" id="fi">İndirimli</button><select id="fm" aria-label="Marka"><option value="">Marka</option></select><select id="fo" aria-label="Sırala"><option value="">Önerilen</option><option value="fiyat_artan">Fiyat: artan</option><option value="fiyat_azalan">Fiyat: azalan</option><option value="indirim">En çok indirimli</option></select></div>' +
     '<div class="m" id="m"></div><div class="m" id="ar" style="display:none"></div>' +
-    '<form id="f"><input id="i" placeholder="Bir şey sorun…" autocomplete="off" maxlength="300"><button>Gönder</button></form><div class="n">Mei bir yapay zekâ asistanıdır; hata yapabilir. Önemli konularda müşteri hizmetlerine danışın.</div></div>' +
+    '<div class="al" id="al"><button type="button" id="ak">✒️ 45 sn\'de sana uygun dolma kalemi bul</button></div><form id="f"><input id="i" placeholder="Bir şey sorun…" autocomplete="off" maxlength="300"><button>Gönder</button></form><div class="n">Mei bir yapay zekâ asistanıdır; hata yapabilir. Önemli konularda müşteri hizmetlerine danışın.</div></div>' +
     '<button class="fab" id="fb" aria-label="Mei ile konuş">Mei</button></div>';
   var $ = function (id) { return kok.getElementById(id); };
   var M = $('m'), AR = $('ar'), I = $('i'), DK = kok.querySelector('.d'), mod = 'sohbet';
@@ -223,11 +223,12 @@
         if (DK.classList.contains('ac')) return;                 // müşteri zaten konuşuyor, araya girme
         var ad = temiz(gm.member.memberFirstName, 30);
         var kutu = D.createElement('div'); kutu.className = 'kk';
-        kutu.innerHTML = '<button type="button" class="kx" aria-label="Kapat">×</button><div>Merhaba ' + esc(ad) + '! ' + esc(sv) + (oneriler.length ? ' Senin için ' + oneriler.length + ' öneri hazırladım.' : '') + '</div><button type="button" class="kg">Göz at</button>';
+        kutu.innerHTML = '<button type="button" class="kx" aria-label="Kapat">×</button><div>Merhaba ' + esc(ad) + '! ' + esc(sv) + (oneriler.length ? ' Senin için ' + oneriler.length + ' öneri hazırladım.' : '') + '</div><button type="button" class="kg">Göz at</button> <button type="button" class="ka">45 sn kalem anketi</button>';
         DK.appendChild(kutu);
         try { W.localStorage.setItem('mei-karsila', bugun); } catch (e) {}
         olay('karsila_goster');
         kutu.querySelector('.kx').onclick = function () { kutu.remove(); };
+        kutu.querySelector('.ka').onclick = function () { kutu.remove(); olay('karsila_ac'); sepetBakildi = true; sekme('sohbet'); DK.classList.add('ac'); oneAl(); anketBaslat(); };
         kutu.querySelector('.kg').onclick = function () {
           kutu.remove(); olay('karsila_ac'); sepetBakildi = true; sekme('sohbet'); DK.classList.add('ac'); oneAl();
           var ilk = ekle('a', 'Merhaba ' + ad + '! ' + (sv ? sv + ' ' : '') + (oneriler.length ? 'Geçmiş alışverişine bakıp bunları seçtim:' : ''));
@@ -240,7 +241,7 @@
 
   /* --- 45 saniyelik dolma kalem anketi --- */
   function anketBaslat() {
-    olay('anket_basla');
+    olay('anket_basla'); [].forEach.call(M.querySelectorAll('.anket'), function (e) { e.remove(); });
     fetch(A.api + '/api/anket_soru', { headers: { 'ngrok-skip-browser-warning': '1' } }).then(function (r) { return r.json(); }).then(function (r) {
       var cevap = {}, i = 0;
       ekle('a', '4 kısa soru, 45 saniye. Sonunda sana uygun kalemleri göstereceğim.');
@@ -256,7 +257,7 @@
           return;
         }
         ekle('a', (i + 1) + '/4 · ' + q.s);
-        var c = D.createElement('div'); c.className = 'c';
+        var c = D.createElement('div'); c.className = 'c anket';
         q.c.forEach(function (secenek) {
           var b = D.createElement('button'); b.type = 'button'; b.textContent = secenek;
           b.onclick = function () { c.remove(); ekle('u', secenek); cevap[q.k] = secenek; i++; sor(); };
@@ -323,7 +324,7 @@
   $('fo').onchange = function () { S.sirala = $('fo').value; ara(I.value); };
   function sekme(m) {
     mod = m; $('t1').className = m === 'sohbet' ? 'on' : ''; $('t2').className = m === 'ara' ? 'on' : ''; $('t3').className = m === 'ind' ? 'on' : '';
-    M.style.display = m === 'sohbet' ? 'flex' : 'none'; AR.style.display = m === 'sohbet' ? 'none' : 'flex'; FL.classList.toggle('on', m !== 'sohbet');
+    M.style.display = m === 'sohbet' ? 'flex' : 'none'; $('al').style.display = m === 'sohbet' ? '' : 'none'; AR.style.display = m === 'sohbet' ? 'none' : 'flex'; FL.classList.toggle('on', m !== 'sohbet');
     I.placeholder = m === 'sohbet' ? 'Bir şey sorun…' : (m === 'ind' ? 'İndirimli ürünlerde ara…' : 'Ürün ara…'); I.value = '';
     if (m !== 'sohbet') { S.ind = m === 'ind'; $('fi').classList.toggle('on', S.ind); $('fi').style.display = m === 'ind' ? 'none' : ''; if (m === 'ind') S.sirala = $('fo').value = 'indirim'; else if ($('fo').value === 'indirim') S.sirala = $('fo').value = ''; S.min = S.max = ''; ara(''); }
     I.focus();
@@ -334,7 +335,7 @@
   $('fb').onclick = function () { DK.classList.toggle('ac'); if (DK.classList.contains('ac')) { oneAl(); I.focus(); var kk = DK.querySelector('.kk'); if (kk) kk.remove(); sepetOner(); } }; $('x').onclick = function () { DK.classList.remove('ac'); };
 
   ekle('a', 'Merhaba, ben Mei! Ürün bulabilir, hediye önerebilir, siparişinizin kargo durumuna bakabilir, iade ve kampanyalar hakkında yardımcı olabilirim.');
-  var ch = D.createElement('div'); ch.className = 'c'; ['Kargom ne zaman gelir?', 'Birine hediye dolma kalem alacağım', 'İndirimde ne var?', 'İade nasıl yapılır'].forEach(function (x) { var b = D.createElement('button'); b.textContent = x; b.onclick = function () { gonder(x); }; ch.appendChild(b); }); var an = D.createElement('button'); an.textContent = '45 sn kalem anketi'; an.onclick = anketBaslat; ch.appendChild(an); M.appendChild(ch);
+  var ch = D.createElement('div'); ch.className = 'c'; ['Kargom ne zaman gelir?', 'Birine hediye dolma kalem alacağım', 'İndirimde ne var?', 'İade nasıl yapılır'].forEach(function (x) { var b = D.createElement('button'); b.textContent = x; b.onclick = function () { gonder(x); }; ch.appendChild(b); }); $('ak').onclick = anketBaslat; M.appendChild(ch);
 
   /* Sana Özel ekranına 'Mei'ye sor' bağlantısı: Sana Özel'in kendi koduna dokunmadan, kapsayıcısının ÜSTÜNE eklenir */
   W.MeiAc = function () { DK.classList.add('ac'); oneAl(); I.focus(); sepetOner(); };
