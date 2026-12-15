@@ -54,6 +54,8 @@
     '#kb2-kok .kb2-alt{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}',
     '#kb2-kok .kb2-ikinci{padding:10px 20px;color:#000;font-size:16px;border:1px solid #f0f0f0;border-radius:10px;cursor:pointer;background:transparent;font-family:inherit}',
     '#kb2-kok .kb2-ikinci:hover{border-color:var(--kb2-k)}',
+    '#kb2-kok .kb2-bas{padding:10px 22px;background:var(--kb2-k);color:#fff;font-size:15px;font-weight:600;border:1px solid var(--kb2-k);border-radius:999px;cursor:pointer;font-family:inherit;line-height:1.2;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}',
+    '#kb2-kok .kb2-bas:hover,#kb2-kok .kb2-bas:focus-visible{background:#fff;color:var(--kb2-k);outline:0}',
     '#kb2-kok .kb2-ust{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}',
     '#kb2-kok .kb2-ust h3.kb2-b{margin:0}',
     '#kb2-kok .kb2-ozet{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}',
@@ -190,7 +192,7 @@
       var b = el('button', 'kb2-cip', esc(secimMetni(q)) + ' ✎'); b.type = 'button'; b.title = 'Bu soruyu değiştir';
       b.onclick = function () { adim = i; soruGoster(true); }; oz.appendChild(b);
     });
-    var bs = el('button', 'kb2-ikinci', 'Baştan başla'); bs.type = 'button'; bs.onclick = function () { cev = {}; adim = 0; soruGoster(); }; oz.appendChild(bs);
+    var bs = el('button', 'kb2-bas', '↺ Baştan başla'); bs.type = 'button'; bs.onclick = function () { cev = {}; adim = 0; soruGoster(); }; oz.appendChild(bs);
     KOK.appendChild(oz);
 
     var gosterildi = 0;
@@ -232,7 +234,7 @@
       var alt = el('div', 'kb2-alt');
       if (adim > 0 && !geriGelinen) { var gb = el('button', 'kb2-ikinci', '← Geri'); gb.type = 'button'; gb.onclick = function () { adim--; soruGoster(); }; alt.appendChild(gb); }
       if (geriGelinen) { var sb = el('button', 'kb2-ikinci', 'Sonuçlara dön'); sb.type = 'button'; sb.onclick = sonuc; alt.appendChild(sb); }
-      var bb = el('button', 'kb2-ikinci', 'Baştan Başla'); bb.type = 'button'; bb.onclick = function () { cev = {}; adim = 0; soruGoster(); }; alt.appendChild(bb);
+      var bb = el('button', 'kb2-bas', '↺ Baştan başla'); bb.type = 'button'; bb.onclick = function () { cev = {}; adim = 0; soruGoster(); }; alt.appendChild(bb);
       sol.appendChild(alt);
     }
     sag.innerHTML = '<img src="' + BANNER + '" alt="Dolma kalemini bul">';
