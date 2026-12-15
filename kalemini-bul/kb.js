@@ -78,7 +78,8 @@
     '#kb2-kok .kb2-bos{padding:22px;border:1px dashed #ddd;border-radius:10px;text-align:center;color:#555}',
     '#kb2-kok .kb2-bos a{color:var(--kb2-k)}',
     '@media (max-width:1041px){#kb2-kok .kb2-soru{flex:0 0 calc(55% - 12px);max-width:calc(55% - 12px)}#kb2-kok .kb2-afis{flex:0 0 calc(45% - 12px);max-width:calc(45% - 12px)}#kb2-kok .kb2-sec .kb2-kap{flex:0 0 50%;max-width:50%}#kb2-kok .kb2-izgara{grid-template-columns:repeat(3,minmax(0,1fr))}}',
-    '@media (max-width:767px){#kb2-kok .kb2-soru,#kb2-kok .kb2-afis{flex:0 0 100%;max-width:100%}#kb2-kok .kb2-afis{order:1}#kb2-kok .kb2-afis img{max-height:300px}#kb2-kok .kb2-soru{order:2}#kb2-kok h3.kb2-b{font-size:20px;margin-bottom:16px}#kb2-kok h3.kb2-b span{font-size:17px}#kb2-kok .kb2-dugme{font-size:13px;padding:14px}#kb2-kok .kb2-izgara{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}'
+    '@media (max-width:767px){#kb2-kok .kb2-soru,#kb2-kok .kb2-afis{flex:0 0 100%;max-width:100%}#kb2-kok .kb2-afis{order:1}#kb2-kok .kb2-afis img{max-height:300px}#kb2-kok .kb2-soru{order:2}#kb2-kok h3.kb2-b{font-size:20px;margin-bottom:16px}#kb2-kok h3.kb2-b span{font-size:17px}#kb2-kok .kb2-dugme{font-size:13px;padding:14px}#kb2-kok .kb2-izgara{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}',
+    '@media (max-width:767px){#kb2-kok{scroll-margin-top:120px;padding-bottom:16px}#kb2-kok .kb2-sar{gap:8px}#kb2-kok .kb2-sar:not(.kb2-ilk) .kb2-afis{display:none}#kb2-kok .kb2-ilk .kb2-afis img{width:min(100%,300px);height:auto;max-height:none;margin:0 auto}#kb2-kok h3.kb2-b{font-size:18px;margin-bottom:10px}#kb2-kok h3.kb2-b span{font-size:16px}#kb2-kok .kb2-sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}#kb2-kok .kb2-sec .kb2-kap{max-width:none;padding:0;margin:0}#kb2-kok .kb2-dugme{height:100%;display:flex;align-items:center;gap:8px;text-align:left;padding:6px 8px;font-size:13px;border-radius:10px}#kb2-kok .kb2-dugme img{width:48px;height:48px;flex:0 0 48px;aspect-ratio:auto;margin:0;max-height:none}#kb2-kok .kb2-dugme span{flex:1 1 auto;min-width:0;line-height:1.2}#kb2-kok .kb2-alt{margin-top:10px}}'
   ].join('');
 
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -216,7 +217,7 @@
   function soruGoster(geriGelinen) {
     KOK.innerHTML = '';
     var q = SORULAR[adim];
-    var sar = el('div', 'kb2-sar'), sol = el('div', 'kb2-soru'), sag = el('div', 'kb2-afis');
+    var sar = el('div', adim === 0 && !geriGelinen ? 'kb2-sar kb2-ilk' : 'kb2-sar'), sol = el('div', 'kb2-soru'), sag = el('div', 'kb2-afis');
     var h = el('h3', 'kb2-b', '<span>' + (adim + 1) + '/' + SORULAR.length + '</span>' + esc(q.s)); sol.appendChild(h);
     var sec = el('div', 'kb2-sec');
     q.c.forEach(function (c) {
