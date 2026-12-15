@@ -34,6 +34,7 @@
       { t: 'Kaligrafi Uçları', v: 'Kaligrafi', i: 'a-ob.jpg' }, { t: 'Farketmez', v: '*', i: 'ef-obb.jpg' }] }
   ];
   var BANNER = IMG + '468-x-468-piksel-dolma-kalemini-bul-.jpg';
+  var BANNER_GENIS = CDN + 'kb-v0.1.3/kalemini-bul/afis-genis.jpg'; /* yalnız mobil 1. soru: aynı afişin yatay düzeni */
 
   var CSS = [
     '#kb2-kok{--kb2-k:#d61627;font-family:inherit;color:#222}',
@@ -79,7 +80,8 @@
     '#kb2-kok .kb2-bos a{color:var(--kb2-k)}',
     '@media (max-width:1041px){#kb2-kok .kb2-soru{flex:0 0 calc(55% - 12px);max-width:calc(55% - 12px)}#kb2-kok .kb2-afis{flex:0 0 calc(45% - 12px);max-width:calc(45% - 12px)}#kb2-kok .kb2-sec .kb2-kap{flex:0 0 50%;max-width:50%}#kb2-kok .kb2-izgara{grid-template-columns:repeat(3,minmax(0,1fr))}}',
     '@media (max-width:767px){#kb2-kok .kb2-soru,#kb2-kok .kb2-afis{flex:0 0 100%;max-width:100%}#kb2-kok .kb2-afis{order:1}#kb2-kok .kb2-afis img{max-height:300px}#kb2-kok .kb2-soru{order:2}#kb2-kok h3.kb2-b{font-size:20px;margin-bottom:16px}#kb2-kok h3.kb2-b span{font-size:17px}#kb2-kok .kb2-dugme{font-size:13px;padding:14px}#kb2-kok .kb2-izgara{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}',
-    '@media (max-width:767px){#kb2-kok{scroll-margin-top:120px;padding-bottom:16px}#kb2-kok .kb2-sar{gap:8px}#kb2-kok .kb2-sar:not(.kb2-ilk) .kb2-afis{display:none}#kb2-kok .kb2-ilk .kb2-afis img{width:min(100%,300px);height:auto;max-height:none;margin:0 auto}#kb2-kok h3.kb2-b{font-size:18px;margin-bottom:10px}#kb2-kok h3.kb2-b span{font-size:16px}#kb2-kok .kb2-sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}#kb2-kok .kb2-sec .kb2-kap{max-width:none;padding:0;margin:0}#kb2-kok .kb2-dugme{height:100%;display:flex;align-items:center;gap:8px;text-align:left;padding:6px 8px;font-size:13px;border-radius:10px}#kb2-kok .kb2-dugme img{width:48px;height:48px;flex:0 0 48px;aspect-ratio:auto;margin:0;max-height:none}#kb2-kok .kb2-dugme span{flex:1 1 auto;min-width:0;line-height:1.2}#kb2-kok .kb2-alt{margin-top:10px}}'
+    '#kb2-kok .kb2-afis img.kb2-w{display:none}',
+    '@media (max-width:767px){#kb2-kok .kb2-sar:not(.kb2-ilk) .kb2-afis{display:none}#kb2-kok .kb2-ilk .kb2-afis img.kb2-k{display:none}#kb2-kok .kb2-ilk .kb2-afis img.kb2-w{display:block;width:100%;height:auto;max-height:none;margin:0}#kb2-kok .kb2-ilk .kb2-soru{margin-top:2px}}'
   ].join('');
 
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -238,7 +240,7 @@
       var bb = el('button', 'kb2-bas', '↺ Baştan başla'); bb.type = 'button'; bb.onclick = function () { cev = {}; adim = 0; soruGoster(); }; alt.appendChild(bb);
       sol.appendChild(alt);
     }
-    sag.innerHTML = '<img src="' + BANNER + '" alt="Dolma kalemini bul">';
+    sag.innerHTML = '<img class="kb2-k" src="' + BANNER + '" alt="Dolma kalemini bul"><img class="kb2-w" src="' + BANNER_GENIS + '" alt="Dolma kalemini bul">';
     sar.appendChild(sol); sar.appendChild(sag); KOK.appendChild(sar);
   }
 
