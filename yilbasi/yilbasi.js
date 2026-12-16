@@ -1,4 +1,4 @@
-/* Unmei /denemeajan yılbaşı süsü v1.1.0 (16 Ara 2026): mürekkep girlandası + altı kollu kar taneleri.
+/* Unmei /denemeajan yılbaşı süsü v1.2.0 (16 Ara 2026): mürekkep girlandası + altı kollu kar taneleri.
  * Kapı (hata olursa KAPALI): yol /denemeajan (harf büyüklüğü ve sondaki / serbest) + globalModel.isAuthenticated === true
  * + member.memberId listede. Kapı geçilmezse sayfaya hiçbir şey eklenmez.
  * Ağ isteği yok, depolama/çerez yazımı yok, sepet/sipariş/dataLayer'a dokunulmaz. Süs ve kar Shadow DOM içinde, site CSS'inden etkilenmez.
@@ -111,9 +111,9 @@
     function r(a, b) { return a + Math.random() * (b - a); }
     /* Üç derinlik: uzak (küçük, soluk, yavaş) · orta · yakın (büyük, net, hızlı). n = [masaüstü, telefon] */
     var KATMAN = [
-      { boy: 7, a: 0.6, vy: [18, 27], gen: [6, 16], don: 0.25, n: [34, 15] },
-      { boy: 12, a: 0.85, vy: [28, 40], gen: [10, 24], don: 0.35, n: [22, 10] },
-      { boy: 20, a: 0.95, vy: [40, 56], gen: [16, 34], don: 0.45, n: [9, 4] }
+      { boy: 7, a: 0.6, vy: [15, 22], gen: [8, 18], don: 0.18, n: [34, 15] },
+      { boy: 12, a: 0.78, vy: [22, 32], gen: [12, 28], don: 0.24, n: [22, 10] },
+      { boy: 19, a: 0.86, vy: [31, 43], gen: [18, 38], don: 0.3, n: [9, 4] }
     ];
     /* Tek kolun çizimi (boy 100 birim, yukarı); altı kez döndürülünce kar tanesi olur */
     var KOLLAR = [
@@ -127,15 +127,15 @@
       c.width = c.height = Math.ceil(kenar * dpr);
       var g = c.getContext('2d');
       g.scale(dpr, dpr); g.translate(kenar / 2, kenar / 2); g.lineCap = 'round'; g.lineJoin = 'round';
-      var lw = Math.max(1, boy * 0.115), olcek = boy / 100;
+      var lw = Math.max(0.9, boy * 0.095), olcek = boy / 100;
       function tur(renk, kalin, isik) {
         g.save(); g.scale(olcek, olcek); g.strokeStyle = renk; g.lineWidth = kalin / olcek;
-        g.shadowColor = 'rgba(132,176,230,.75)'; g.shadowBlur = isik * dpr;
+        g.shadowColor = 'rgba(164,198,240,.9)'; g.shadowBlur = isik * dpr;
         for (var k = 0; k < 6; k++) { g.rotate(Math.PI / 3); g.stroke(SEKIL[tip]); }
         g.restore();
       }
-      tur('#5b8fd0', lw, boy * 0.35);                       // ana çizgi: beyaz zeminde seçilir, ışıltısı koyu zeminde
-      if (boy >= 12) tur('#e4f0ff', lw * 0.28, 0);           // içteki buz parlaklığı
+      tur('#77a3da', lw, boy * 0.5);                       // ana çizgi: beyaz zeminde seçilir, ışıltısı koyu zeminde
+      if (boy >= 12) tur('#f1f7ff', lw * 0.3, 0);           // içteki buz parlaklığı
       return { c: c, kenar: kenar };
     }
     function spriteKur(dpr) {
