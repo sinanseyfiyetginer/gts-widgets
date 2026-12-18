@@ -1,5 +1,5 @@
 /* Sana Ozel: gezilen urun ve sepet kaydi. Yalniz tarayicinin kendi localStorage'ina yazar; ag istegi yok.
-   Surum 0.8.1 (7 Ara 2026; iade varsa koruma hedefi 'h' alanindan okunur; seviye ayin 1'inde, geriye 6 takvim ayina gore): sepet sayfasinda siparis ozetine gomulu, kademeli Loyalty Club seviye cubugu (salt okuma; ag istegi yok; yalniz CUBUK.UYELER). */
+   Surum 0.9.0 (18 Ara 2026; cubuk herkese acik. 0.8.1: 7 Ara 2026; iade varsa koruma hedefi 'h' alanindan okunur; seviye ayin 1'inde, geriye 6 takvim ayina gore): sepet sayfasinda siparis ozetine gomulu, kademeli Loyalty Club seviye cubugu (salt okuma; ag istegi yok; yalniz CUBUK.UYELER). */
 (function () {
   'use strict';
   try {
@@ -47,7 +47,7 @@
        dugmesinin hemen ustune, dugme yalniz alttaki mobil kutudaysa siparis ozeti alaninin basina. Yer bulunamazsa cubuk gosterilmez.
        Her hata sessizce cubugu kaldirir. */
     var CUBUK = {
-      HERKESE: false,
+      HERKESE: true,
       UYELER: [14930, 9429, 9586, 1],
       SAAT: 12,
       /* Bu donem alisverisi olmayan STANDART uyede (toplam 0) cubuk gosterilmez; ust seviyedeki uyeye koruma cubugu cikar. */
